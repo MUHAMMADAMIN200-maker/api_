@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .dashboard-header { margin-bottom: 2rem; }
+        .stat-card { text-align: center; }
+        .stat-val { font-size: 2.5rem; font-weight: 700; color: var(--accent); margin: 0.5rem 0; }
+        .api-key-box {
+            background: var(--bg-primary);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="nav-brand"><span class="text-gradient">NexAI</span></a>
+            <div class="nav-links">
+                <a href="/pricing.html">Pricing</a>
+                <a href="/docs.html">Docs</a>
+                <a href="#" id="theme-toggle" class="btn-outline" style="border:none; cursor:pointer;">☀️</a>
+                <a href="#" id="nav-auth" class="btn btn-outline" style="border:none;">Loading...</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-4">
+        <div class="dashboard-header flex justify-between items-center">
+            <div>
+                <h2>Welcome back, <span id="user-email" class="text-gradient">User</span></h2>
+                <div class="mt-1">
+                    <span id="user-plan" class="badge badge-free">Loading Plan</span>
+                </div>
+            </div>
+            <div>
+                <button class="btn btn-primary" onclick="upgradePlan()">Upgrade to Premium</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 mb-4">
+            <div class="glass-card stat-card">
+                <h3>Remaining Credits</h3>
+                <div class="stat-val" id="credit-count">--</div>
+                <p>Calculated per generation</p>
+            </div>
+            <div class="glass-card stat-card">
+                <h3>Total API Calls</h3>
+                <div class="stat-val" id="api-calls">--</div>
+                <p>This billing cycle</p>
+            </div>
+        </div>
+
+        <div class="glass-card mb-4">
+            <h3>Your API Key</h3>
+            <p class="mb-2">Use this key in the <code>x-api-key</code> header for all requests. Do not share it!</p>
+            
+            <div id="api-key-container">
+                <div class="api-key-box mb-2">
+                    <span id="api-key-val">No API Key generated yet.</span>
+                    <button class="btn btn-outline btn-sm" id="copy-key-btn" style="display:none;" onclick="copyKey()">Copy</button>
+                </div>
+                <button class="btn btn-primary" id="generate-key-btn">Generate New Key</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

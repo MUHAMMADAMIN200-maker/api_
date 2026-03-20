@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI - Admin Panel</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .table-wrapper { width: 100%; overflow-x: auto; }
+        .danger-text { color: var(--error); font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="nav-brand"><span class="text-gradient">NexAI Admin</span></a>
+            <div class="nav-links">
+                <a href="/dashboard.html">Exit Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-4">
+        <h2 class="mb-2">Admin Dashboard</h2>
+        
+        <div class="glass-card mb-4" style="padding:1.5rem;">
+            <h3>User Management</h3>
+            <div class="table-wrapper mt-2">
+                <table class="table" id="users-table">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Plan</th>
+                            <th>Credits</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="6">Loading users...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="glass-card" style="padding:1.5rem;">
+            <h3>System Request Logs</h3>
+            <div class="table-wrapper mt-2">
+                <table class="table" id="logs-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>User Email</th>
+                            <th>Endpoint</th>
+                            <th>Status Code</th>
+                            <th>Tokens Used</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="5">Loading logs...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+             const role = localStorage.getItem('role');
+             const token = localStorage.getItem('token');
+             if(!token || role !== 'admin') {
+                 document.body.innerHTML = '<h1 style="text-align:center;margin-top:20vh;color:red;">403 Forbidden: Admins Only</h1>';
+                 return;
+             }
+             await loadUsers();
+             await loadLogs();
+        });
+
+        async function loadUsers() {
+            const { status, data } = await apiCall('/admin/users');
+            if (status === 200 && data.success) {
+                const tbody = document.querySelector('#users-table tbody');
+                tbody.innerHTML = '';
+                data.data.forEach(user => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${user.email}</td>
+                        <td><span class="badge ${user.plan === 'premium' ? 'badge-premium' : 'badge-free'}">${user.plan}</span></td>
+                        <td>
+                            <input type="number" id="cred-${user._id}" value="${user.credits}" style="width:70px" class="form-control" style="padding:0.2rem">
+                        </td>
+                        <td>${user.role}</td>
+                        <td class="${user.isBanned ? 'danger-text' : ''}">${user.isBanned ? 'Banned' : 'Active'}</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm" onclick="saveCredits('${user._id}')">Save</button>
+                            ${user.role !== 'admin' ? `<button class="btn btn-outline btn-sm" style="border-color:var(--error);color:var(--error)" onclick="toggleBan('${user._id}')">${user.isBanned ? 'Unban' : 'Ban'}</button>` : ''}
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        async function loadLogs() {
+            const { status, data } = await apiCall('/admin/logs');
+            if (status === 200 && data.success) {
+                const tbody = document.querySelector('#logs-table tbody');
+                tbody.innerHTML = '';
+                data.data.forEach(log => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${new Date(log.createdAt).toLocaleString()}</td>
+                        <td>${log.user ? log.user.email : 'Deleted User'}</td>
+                        <td><code>${log.endpoint}</code></td>
+                        <td><span style="color:${log.responseStatus===200 ? 'var(--success)' : 'var(--error)'}">${log.responseStatus}</span></td>
+                        <td>${log.tokensUsed}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        async function saveCredits(id) {
+            const credits = document.getElementById(`cred-${id}`).value;
+            const { status, data } = await apiCall(`/admin/user/${id}/credits`, 'PUT', { credits: parseInt(credits) });
+            if(status === 200 && data.success) {
+                showToast('Credits updated');
+            } else {
+                showToast('Error updating credits', 'error');
+            }
+        }
+
+        async function toggleBan(id) {
+            if(!confirm("Are you sure?")) return;
+            const { status, data } = await apiCall(`/admin/user/${id}/ban`, 'PUT');
+            if(status === 200 && data.success) {
+                showToast('User status updated');
+                loadUsers();
+            } else {
+                showToast('Error updating status', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

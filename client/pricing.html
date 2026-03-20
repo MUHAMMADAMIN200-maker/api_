@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI - Pricing</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="nav-brand"><span class="text-gradient">NexAI</span></a>
+            <div class="nav-links">
+                <a href="/pricing.html">Pricing</a>
+                <a href="/docs.html">Docs</a>
+                <a href="#" id="theme-toggle" class="btn-outline" style="border:none; cursor:pointer;">☀️</a>
+                <a href="/login.html" id="nav-auth" class="btn btn-primary" style="margin-left: 2rem;">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-4 text-center">
+        <h1>Simple, <span class="text-gradient">Transparent</span> Pricing</h1>
+        <p class="mb-4">Get started for free, scale when you need.</p>
+
+        <div class="grid grid-cols-2">
+            <div class="glass-card" style="border: 2px solid var(--border-color);">
+                <h2>Hobby</h2>
+                <h1 class="mt-1">$0 <span style="font-size:1rem;color:var(--text-secondary)">/ month</span></h1>
+                <p class="mb-3 mt-2">Perfect for side projects</p>
+                <ul style="text-align:left; list-style:none; line-height:2.5;">
+                    <li>✅ 20 Free Credits upon joining</li>
+                    <li>✅ Standard GPT-3.5 models</li>
+                    <li>✅ Community Support</li>
+                    <li>❌ DALL-E Image Generation</li>
+                </ul>
+                <button class="btn btn-outline w-full mt-4" onclick="window.location.href='/login.html'">Get Started</button>
+            </div>
+            <div class="glass-card" style="border: 2px solid var(--accent); position:relative;">
+                <div style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--gradient); padding:4px 12px; border-radius:12px; font-size:0.8rem; font-weight:bold; color:white;">MOST POPULAR</div>
+                <h2>Premium</h2>
+                <h1 class="mt-1">$29 <span style="font-size:1rem;color:var(--text-secondary)">/ month</span></h1>
+                <p class="mb-3 mt-2">For dedicated makers</p>
+                <ul style="text-align:left; list-style:none; line-height:2.5;">
+                    <li>✅ 1,000 Credits upfront</li>
+                    <li>✅ Priority API execution speeds</li>
+                    <li>✅ DALL-E Image Generation</li>
+                    <li>✅ 24/7 Priority Support</li>
+                </ul>
+                <button class="btn btn-primary w-full mt-4" onclick="upgradePlan()">Upgrade Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        async function upgradePlan() {
+            const token = localStorage.getItem('token');
+            if(!token) {
+                showToast('Please login first to upgrade', 'error');
+                setTimeout(() => window.location.href='/login.html', 1500);
+                return;
+            }
+            if(!confirm("Start Premium plan subscription?")) return;
+            const res = await apiCall('/user/upgrade', 'POST');
+            if(res.status === 200 && res.data.success) {
+                showToast('Welcome to Premium!', 'success');
+            } else {
+                showToast(res.data.error || 'Upgrade failed', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

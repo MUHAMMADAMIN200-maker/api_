@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI - Documentation</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="nav-brand"><span class="text-gradient">NexAI</span></a>
+            <div class="nav-links">
+                <a href="/pricing.html">Pricing</a>
+                <a href="/docs.html">Docs</a>
+                <a href="#" id="theme-toggle" class="btn-outline" style="border:none; cursor:pointer;">☀️</a>
+                <a href="/login.html" id="nav-auth" class="btn btn-primary" style="margin-left: 2rem;">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-4">
+        <h1 class="mb-2">API Documentation</h1>
+        <p class="mb-4">Integrate NexAI endpoints directly into your application. All requests require your unique <code style="background:var(--bg-secondary);padding:0.2rem;border-radius:4px;">x-api-key</code> passed as a header.</p>
+
+        <div class="glass-card mb-4">
+            <h3>Authentication</h3>
+            <p class="mt-1">Pass your API key in the request headers.</p>
+            <pre class="mt-2">
+Headers: {
+  "Content-Type": "application/json",
+  "x-api-key": "sk_your_api_key_here"
+}
+            </pre>
+        </div>
+
+        <div class="glass-card mb-4">
+            <h3>💬 1. Chat Generation</h3>
+            <p class="mt-1"><code>POST /api/ai/chat</code></p>
+            <p>Generates a conversational response. Costs 1 credit.</p>
+            <pre class="mt-2">
+curl -X POST https://your-domain.com/api/ai/chat \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{"message":"Explain quantum computing in one sentence."}'
+            </pre>
+        </div>
+
+        <div class="glass-card mb-4">
+            <h3>💻 2. Code Generation</h3>
+            <p class="mt-1"><code>POST /api/ai/code</code></p>
+            <p>Generates accurate code snippets. Costs 1 credit.</p>
+            <pre class="mt-2">
+curl -X POST https://your-domain.com/api/ai/code \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{"prompt":"Write a Python function to reverse a string."}'
+            </pre>
+        </div>
+
+        <div class="glass-card mb-4">
+            <h3>🎨 3. Image Synthesis</h3>
+            <p class="mt-1"><code>POST /api/ai/image</code></p>
+            <p>Generates an AI image from a text prompt. Costs 2 credits.</p>
+            <pre class="mt-2">
+curl -X POST https://your-domain.com/api/ai/image \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{"prompt":"A futuristic cyberpunk city skyline, 4k ultra realistic."}'
+            </pre>
+        </div>
+
+            <div class="glass-card mb-4" style="border: 1px solid var(--secondary);">
+                <h3>🤖 4. Telegram Bot Auto-Builder</h3>
+                <p class="mt-1"><code>POST /api/telegram/build-bot</code></p>
+                <p>Spawns a persistent ChatGPT powered Telegram Bot instantly. (Cost: 20 tokens per deployment, 1 token per chat).</p>
+                <pre class="mt-2">
+curl -X POST https://your-domain.com/api/telegram/build-bot \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+    "botToken": "YOUR_BOTFATHER_TOKEN",
+    "systemPrompt": "Sen faqatgina o'zbek oshpaziga xos javob qaytar."
+  }'
+                </pre>
+            </div>
+
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
